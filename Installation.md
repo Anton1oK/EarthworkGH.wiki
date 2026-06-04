@@ -38,12 +38,14 @@ into the cache, so any component name resolves offline after the first sync.
   type hint manually (right-click the input → *Type hint* → Curve / Mesh). All
   inputs are single-value (**item** access).
 
-## Verify the model units first
+## Model units
 
-Load [`gh_00_units`](Component-Reference#gh_00_units--verify-the-model-units). It
-reports the detected unit and the conversion the tools use, and warns if the
-document is unitless. The kit works in millimetres, centimetres, metres, inches or
-feet — but a unitless document would otherwise be assumed to be metres.
+Every component reads and checks the active document's unit itself before
+calculating — there is no separate units node. The kit works in millimetres,
+centimetres, metres, inches or feet; grid sizes are entered in metres and volumes
+reported in cubic metres. If the document is unitless the volume components warn
+rather than silently assuming metres, so set the Rhino document units before
+relying on a quantity.
 
 ## Running the tests (developers)
 

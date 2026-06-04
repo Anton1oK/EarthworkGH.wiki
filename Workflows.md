@@ -18,10 +18,11 @@
    [`gh_01_cut_fill_cartogram`](Component-Reference#gh_01_cut_fill_cartogram--spds-square-grid-cutfill)
    for the cartogram, per-cell volumes, totals and the quantity table.
 
-Before you trust any volume, drop
-[`gh_00_units`](Component-Reference#gh_00_units--verify-the-model-units) to confirm
-the model unit, and set the country once with
+Set the country once with
 [`gh_00_standard`](Component-Reference#gh_00_standard--select-the-country--standard).
+Each component reads the model unit itself, so make sure the Rhino document units
+are set (mm/cm/m/inch/foot) before you trust a volume — the volume components warn
+on a unitless document.
 
 ## Baking to drawing layers
 

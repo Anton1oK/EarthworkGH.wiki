@@ -32,16 +32,17 @@ engineering or Rhino code:
 | Adapter | `rhino_adapter.py` | Universal RhinoCommon plumbing; takes layer plans/labels as parameters. |
 | Standards | `standards.py` | All country/code-specific rules, text, citations and SPDS layer plans behind a `Standard` interface. |
 
-The 25 components are thin glue: they read inputs, call the core/adapter for
+The 24 components are thin glue: they read inputs, call the core/adapter for
 geometry, and pull text/rules/layers from the active standard. All component
 inputs are single-value (item access).
 
 ## Conventions
 
-- **Units:** geometry is in document units; every component reads the model unit
-  before calculating (mm/cm/m/inch/foot all work). Grid sizes are entered in
-  **metres** and volumes are reported in **cubic metres**. See
-  [`gh_00_units`](Component-Reference#gh_00_units--verify-the-model-units).
+- **Units:** geometry is in document units; **every component reads and checks
+  the model unit itself** before calculating (mm/cm/m/inch/foot all work) — there
+  is no separate units node. Grid sizes are entered in **metres** and volumes are
+  reported in **cubic metres**; the volume components warn if the document is
+  unitless.
 - **Standard selection:** [`gh_00_standard`](Component-Reference#gh_00_standard--select-the-country--standard)
   sets the active country once; it persists across components.
 - **Baking:** most drawing components have a `bake` toggle that writes their

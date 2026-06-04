@@ -36,21 +36,10 @@ recompute the downstream components after changing it.
 | `provenance` | string | Tool version + the active standard's regulation editions. |
 | `status` | string | What was selected and a reminder to recompute. |
 
-### gh_00_units — verify the model units
-
-Read-only check (changes nothing) that reports the document's length unit and the
-conversion the tools use, so you can confirm calculations are based on the right
-unit. If the model is unitless it returns a warning instead.
-
-*No inputs.*
-
-| Output | Type | Description |
-|---|---|---|
-| `unit_system` | string | Detected unit (e.g. Millimeters, Meters, Inches). |
-| `units_per_meter` | number | Document units in one metre (1000 for mm). |
-| `meters_per_unit` | number | Metres in one document unit. |
-| `reliable` | boolean | `false` if the document is unitless/unreadable. |
-| `status` | string | Human readout, or a warning to set the document units. |
+> **Model units are not a separate component.** Every component reads the active
+> document's unit itself before calculating (mm/cm/m/inch/foot), and the
+> volume-producing ones warn if the document is unitless. See
+> [Home › Conventions](Home#conventions).
 
 ---
 

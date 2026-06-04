@@ -149,7 +149,7 @@ The stamp records the encoded editions; it does **not** replace engineer review.
 2. Override only the rules, report text and layer groups that differ.
 3. Register it in the `STANDARDS` dict.
 
-No changes to the core, the adapter, or the 25 components are needed — they read
+No changes to the core, the adapter, or the 24 components are needed — they read
 the active standard through `standards.get_standard()`, which honours the
 [`gh_00_standard`](Component-Reference#gh_00_standard--select-the-country--standard)
 selection.
