@@ -10,12 +10,14 @@ runs straight from this repository — no local checkout needed.
    It already defaults to `GITHUB_REPO = "Anton1oK/EarthworkGH"` and
    `GITHUB_REF = "main"`. For a reproducible pin, set `GITHUB_REF` to a release
    tag such as `v0.8.0`.
-2. Connect a text **panel** with the component name (e.g.
-   `gh_01_cut_fill_cartogram`) to the **first** input.
-3. Recompute. The first pass downloads the modules + component (cached under the
-   OS temp folder, per repo and ref) and sets the input/output sockets; the
-   second pass runs the component. The `repo` / `ref` / `refresh` sockets then let
-   you override per instance; toggle `refresh` to pull the latest code.
+2. Pick the component: **leave the first input empty and recompute** — the loader
+   downloads the manifest and attaches a **drop-down of all components** to the
+   first input. Select one (or, if you prefer, connect a text panel with the
+   name, e.g. `gh_01_cut_fill_cartogram`).
+3. Recompute again. The loader sets the input/output sockets and runs the
+   component. Inputs that have a fixed set of values (e.g. `standard_code`,
+   `soil_class`, `sheet`) also come up as drop-downs. Set `REFRESH = True` briefly
+   to pull the latest code, then back to `False`.
 
 The loader fetches `manifest.json` and mirrors every listed module and component
 into the cache, so any component name resolves offline after the first sync.
