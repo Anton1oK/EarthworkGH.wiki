@@ -13,7 +13,7 @@ graphic outputs and explicit compliance notes.
 ## Start here
 
 - **[Installation](Installation)** — paste one loader into a Grasshopper Python 3
-  component and run any tool, either from a local copy or straight from GitHub.
+  component and run any tool straight from GitHub.
 - **[Component Reference](Component-Reference)** — every component with its full
   inputs and outputs.
 - **[Workflows](Workflows)** — the cut/fill loop, baking to drawing layers, and

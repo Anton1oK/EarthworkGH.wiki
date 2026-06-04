@@ -1,56 +1,49 @@
 # Installation
 
-You need Rhino 8 (with the Grasshopper Python 3 / `RhinoCode` script component).
-There are two ways to run a component: from a **local copy** of the repository,
-or **straight from GitHub**.
+You need Rhino 8 with the Grasshopper **Python 3** script component. A component
+runs straight from this repository — no local checkout needed.
 
-## Option A — local loader
+## Run a component from GitHub
 
-1. Paste [`loaders/gh_dynamic_loader.py`](https://github.com/Anton1oK/EarthworkGH/blob/main/loaders/gh_dynamic_loader.py)
-   into one Grasshopper Python 3 component.
-2. Connect a Grasshopper **File Path** parameter to its first input.
-3. Point the File Path to one of the scripts in `gh_components/`. The loader
-   auto-detects the project folder from that path, so the kit is portable — copy
-   the folder anywhere and the components resolve their own location.
-4. Recompute. The first pass sets the input/output sockets; the second runs the
-   component.
-
-Use one loader component per script (each with its own File Path).
-
-## Option B — remote loader (from GitHub)
-
-Run a component directly from this repository — useful for sharing without
-sending files around.
-
-1. Paste [`loaders/gh_remote_loader.py`](https://github.com/Anton1oK/EarthworkGH/blob/main/loaders/gh_remote_loader.py)
-   into one Grasshopper Python 3 component. It already defaults to
-   `GITHUB_REPO = "Anton1oK/EarthworkGH"` and `GITHUB_REF = "main"`. For a
-   reproducible pin, set `GITHUB_REF` to a release tag such as `v0.8.0`.
-2. Connect a text panel with the component name (e.g.
+1. Open [`loaders/gh_remote_loader.py`](https://github.com/Anton1oK/EarthworkGH/blob/main/loaders/gh_remote_loader.py)
+   and copy its contents into one Grasshopper **Python 3** script component.
+   It already defaults to `GITHUB_REPO = "Anton1oK/EarthworkGH"` and
+   `GITHUB_REF = "main"`. For a reproducible pin, set `GITHUB_REF` to a release
+   tag such as `v0.8.0`.
+2. Connect a text **panel** with the component name (e.g.
    `gh_01_cut_fill_cartogram`) to the **first** input.
 3. Recompute. The first pass downloads the modules + component (cached under the
-   OS temp folder, per repo and ref) and sets the sockets; the second runs it.
-   The `repo` / `ref` / `refresh` sockets let you override per instance; toggle
-   `refresh` to pull the latest code.
+   OS temp folder, per repo and ref) and sets the input/output sockets; the
+   second pass runs the component. The `repo` / `ref` / `refresh` sockets then let
+   you override per instance; toggle `refresh` to pull the latest code.
 
-The remote loader fetches `manifest.json` and mirrors every listed module and
-component into the cache, so any component name resolves offline after the first
-sync. Requires internet access from Rhino and a public repo.
+The loader fetches `manifest.json` and mirrors every listed module and component
+into the cache, so any component name resolves offline after the first sync.
 
-## Setting up sockets and type hints
+> Use the **Python 3** script component, not the legacy IronPython GhPython one —
+> the loader uses Python-3 networking and syntax.
 
-On some Rhino builds the script component does not auto-assign type hints. If a
-**Curve** or **Mesh** input arrives as a `Guid` and the component complains, set
-the input's type hint manually on the loader component (right-click the input →
-*Type hint* → Curve / Mesh). All inputs are single-value (**item** access).
+## Requirements & troubleshooting
 
-## Verifying the model units
+- **Internet access from Rhino.** The loader downloads from
+  `raw.githubusercontent.com`; a proxy, VPN or firewall can block it. If the
+  download fails the loader raises a message naming the reason and a checklist.
+- **SSL.** Rhino's bundled Python sometimes cannot reach a usable certificate
+  store on Windows; the loader automatically retries the download without
+  certificate verification (the repo is public and read-only).
+- **Public repo.** The files must be reachable anonymously over
+  `raw.githubusercontent.com`.
+- **Type hints.** On some builds the script component does not auto-assign type
+  hints. If a **Curve** or **Mesh** input arrives as a `Guid`, set that input's
+  type hint manually (right-click the input → *Type hint* → Curve / Mesh). All
+  inputs are single-value (**item** access).
 
-Drop [`gh_00_units`](Component-Reference#gh_00_units--verify-the-model-units) on
-the canvas first. It reports the detected unit and the conversion the tools use,
-and warns if the document is unitless. The kit works in millimetres, centimetres,
-metres, inches or feet — but a unitless document would otherwise be assumed to be
-metres.
+## Verify the model units first
+
+Load [`gh_00_units`](Component-Reference#gh_00_units--verify-the-model-units). It
+reports the detected unit and the conversion the tools use, and warns if the
+document is unitless. The kit works in millimetres, centimetres, metres, inches or
+feet — but a unitless document would otherwise be assumed to be metres.
 
 ## Running the tests (developers)
 
