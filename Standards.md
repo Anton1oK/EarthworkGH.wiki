@@ -5,12 +5,13 @@ slope tables, report wording, and SPDS layer names/colours — lives in
 `standards.py` behind a `Standard` interface. The engineering core
 (`earthwork_core.py`) and the Rhino plumbing (`rhino_adapter.py`) are neutral.
 
-Two standards ship today; select one with
+Three standards ship today; select one with
 [`gh_00_standard`](Component-Reference#gh_00_standard--select-the-country--standard):
 
 | Code | Name | Locale | Notes |
 |---|---|---|---|
 | `RU` | СПДС (ГОСТ/СП, Россия) | ru | Default. Full implementation. |
+| `US` | United States (imperial) | en-US | Cubic yards / feet, OSHA / IBC / ADA. Full implementation. |
 | `INT` | International (generic, metric) | en | English layers + cut/fill report; proves the multi-country design. |
 
 ---
@@ -122,16 +123,63 @@ Russian text (a localisation to-do).
 
 ---
 
+## US — United States (imperial)
+
+**Encoded references (stamped on outputs):** OSHA 29 CFR 1926 Subpart P · IBC 2021
+(frost line) · IRC R401/R403 · ADA / ICC A117.1 — *checked 2026-06*. Quantities
+are in **cubic yards (CY)**, areas in **square feet (SF)**, lengths in **feet
+(ft)**; the reports and the baked cartogram cell tags convert from the SI the core
+computes (`Standard.volume_factor`). Layer names are English (inherited from INT).
+The analysis grid and elevation inputs are still entered in metres.
+
+### Soil types (OSHA) and excavation slopes
+
+`soil_class` maps to OSHA soil types. The max allowable slope is **H:V for
+excavations up to 20 ft** (OSHA 1926 Subpart P, Appendix B); over 20 ft a
+registered professional engineer must design the protective system.
+
+| Class | OSHA type | Max slope (H : 1V) |
+|---|---|---|
+| 1 | Type A (cohesive, stable) | 0.75 : 1 |
+| 2 | Type B (medium) | 1 : 1 |
+| 3 | Type C (granular / unstable) | 1.5 : 1 |
+| 4–6 | Type C (conservative) | 1.5 : 1 |
+
+### Frost depth
+
+The foundation check compares the footing depth to the **local frost line** —
+enter `frost_depth_m` from the IBC / local code (a freezing-index formula is the
+fallback). A footing below the frost line on frost-susceptible soil is adequate
+(IBC 1809).
+
+### Other rule values
+
+- **Driveways / paths** ([gh_18](Component-Reference#gh_18_driveway--drivewaypath-grades--compliance)):
+  default max grade 12 %; ADA accessible route ≤ 5 %, ramp ≤ 8.33 %. Grades in %.
+- **Perimeter grading** ([gh_17](Component-Reference#gh_17_blind_area--blind-area-отмостка)):
+  grade away from the building ≥ 5 % for the first 10 ft (IRC R401.3).
+- **Foundation drain** ([gh_21](Component-Reference#gh_21_foundation_drain--foundation-ring-drain)):
+  slope to outfall ≥ 0.5 % (IRC R405).
+- **Sheet sizes** ([gh_23](Component-Reference#gh_23_titleblock--spds-sheet-frame--title-block)):
+  ANSI A–E and ARCH A–E (default ARCH D, 36×24 in); ISO A-series also accepted.
+- **Bulking**: swell / shrinkage per soil (indicative; confirm with the soils report).
+
+Like RU, the slope and foundation checks are working aids that **never certify** —
+they force a review on groundwater, surcharge, over-20-ft depth, or unconfirmed
+geotech.
+
+---
+
 ## Provenance
 
 Every output is traceable. The neutral tool version lives in `version.py`
-(`Earthwork Studio GH v0.8.0`); each standard declares the regulation editions it
+(`Earthwork Studio GH v0.9.0`); each standard declares the regulation editions it
 encodes (`regulations`) and when they were last reviewed (`checked_on`).
 `version.provenance(standard)` combines them, e.g.:
 
 ```
-Earthwork Studio GH v0.8.0 - standard RU: ГОСТ 21.508-2020, СП 45.13330.2017,
-СП 82.13330.2016, ГОСТ Р 21.101-2020; checked 2026-06
+Earthwork Studio GH v0.9.0 - standard US: OSHA 29 CFR 1926 Subpart P,
+IBC 2021 (frost line), IRC R401/R403, ADA / ICC A117.1; checked 2026-06
 ```
 
 It is shown by [`gh_00_standard`](Component-Reference#gh_00_standard--select-the-country--standard)

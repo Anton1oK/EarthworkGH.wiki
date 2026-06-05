@@ -3,7 +3,8 @@
 Every component, with its full inputs and outputs. All inputs use **item** access
 (single value). In the input tables, **Req.** marks whether the input is required
 (`yes`) or optional (`—`, has a default). Grid sizes are entered in **metres**;
-volumes are reported in **cubic metres (m³)**. Most drawing components have a
+volumes are reported in the active standard's unit (**m³** under RU/INT, **cubic
+yards** under US). Most drawing components have a
 `bake` toggle that writes their output onto the active standard's SPDS layer
 groups (see [Workflows](Workflows)). Reports are produced in the active standard's
 language (`report_ru` for the default Russian standard).
@@ -26,7 +27,7 @@ recompute the downstream components after changing it.
 
 | Input | Type | Req. | Description |
 |---|---|---|---|
-| `standard_code` | string | — | `RU` or `INT`; leave empty to read the current selection. |
+| `standard_code` | string | — | `RU`, `US` or `INT`; leave empty to read the current selection. |
 
 | Output | Type | Description |
 |---|---|---|

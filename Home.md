@@ -18,8 +18,9 @@ graphic outputs and explicit compliance notes.
   inputs and outputs.
 - **[Workflows](Workflows)** — the cut/fill loop, baking to drawing layers, and
   assembling a genplan / organization-of-relief (ПОР) sheet.
-- **[Standards](Standards)** — what the `RU` (Russian SPDS) and `INT` (generic
-  metric) standards implement: citations, rule tables, checks and layer plans.
+- **[Standards](Standards)** — what the `RU` (Russian SPDS), `US` (imperial) and
+  `INT` (generic metric) standards implement: citations, rule tables, checks and
+  layer plans.
 
 ## How it is built
 
