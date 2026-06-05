@@ -130,7 +130,14 @@ Russian text (a localisation to-do).
 are in **cubic yards (CY)**, areas in **square feet (SF)**, lengths in **feet
 (ft)**; the reports and the baked cartogram cell tags convert from the SI the core
 computes (`Standard.volume_factor`). Layer names are English (inherited from INT).
-The analysis grid and elevation inputs are still entered in metres.
+
+**Inputs are imperial too.** Numeric length inputs — grid size, depths, widths,
+elevations — are **entered in feet** and converted internally via
+`Standard.input_length_factor`. (Volume inputs in `gh_15` and area inputs in
+`gh_22` stay in SI, because they usually chain from other components' SI outputs;
+their reports still display CY/SF.) Drop-downs are **standard-aware**: under US,
+`soil_class` shows **OSHA Type A/B/C** and `sheet` shows **ANSI/ARCH** instead of
+the RU defaults.
 
 ### Soil types (OSHA) and excavation slopes
 
